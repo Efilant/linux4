@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section>
+    <h2>Resim Yükle</h2>
+    <form class="upload-form" method="post" enctype="multipart/form-data">
+        <label for="title">Başlık</label>
+        <input type="text" id="title" name="title" required placeholder="Resim başlığı">
+
+        <label for="description">Açıklama</label>
+        <textarea id="description" name="description" rows="4" placeholder="Resim açıklaması"></textarea>
+
+        <label for="file">Resim Dosyası</label>
+        <input type="file" id="file" name="file" accept="image/*" required>
+
+        <button type="submit">Yükle</button>
+    </form>
+</section>
+{% endblock %}

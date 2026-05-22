@@ -1,0 +1,127 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+header {
+    background: #1e3a8a;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+    color: #fff;
+    margin-left: 1rem;
+    text-decoration: none;
+}
+
+main {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.flash-messages {
+    list-style: none;
+    padding: 0;
+}
+
+.flash-messages li {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.flash-messages .success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.flash-messages .error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.upload-form label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+.upload-form input,
+.upload-form textarea,
+.upload-form button {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    font-size: 1rem;
+}
+
+.upload-form button {
+    margin-top: 1.5rem;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.image-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.image-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.image-card .meta {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.detail-image img {
+    max-width: 100%;
+    max-height: 420px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.metadata {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0.75rem 1rem;
+    margin-top: 1.5rem;
+}
+
+.metadata dt {
+    font-weight: bold;
+}
+
+.download-link a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background: #2563eb;
+    color: #fff;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section>
+    <h2>Yüklenen Resimler</h2>
+
+    {% if images %}
+        <div class="image-grid">
+            {% for image in images %}
+                <article class="image-card">
+                    <h3>{{ image.title }}</h3>
+                    <p>{{ image.description or "Açıklama yok" }}</p>
+                    <p class="meta">{{ image.filename }} · {{ image.file_type }} · {{ image.file_size }} byte · {{ image.uploaded_at.strftime('%d.%m.%Y %H:%M') }}</p>
+                    <p class="meta"><code>{{ image.object_key }}</code></p>
+                    <a href="{{ image.download_url }}">Resmi İndir</a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Henüz resim yüklenmedi. <a href="{{ url_for('upload') }}">İlk resmi yükle</a></p>
+    {% endif %}
+</section>
+{% endblock %}
