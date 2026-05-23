@@ -1,47 +1,66 @@
-# Elif — Flask Uygulaması (Yükleme & Liste)
+# linux4
 
-Bu README, Image Repository projesinde **Elif** tarafından geliştirilen Flask web uygulaması bölümünü açıklar.
+YZM322 Ödev 4 — Docker Compose ile Image Repository uygulaması.  
+Repo: [Efilant/linux4](https://github.com/Efilant/linux4)
 
-## Geliştirilen Bölüm
+## Grup Katkıları
 
-- Resim yükleme formu (başlık, açıklama, dosya)
-- Yüklenen resimlerin listelendiği ana sayfa
-- MinIO üzerinde bucket oluşturma, resim yükleme ve presigned download URL
-- PostgreSQL üzerinde metadata saklama
+### Elif — Flask (yükleme & liste)
 
-## Dosya Yapısı
+`app/` altındaki Flask dosyaları:
 
-```
-app/
-├── app.py              # Flask rotaları (ana sayfa, yükleme)
-├── models.py           # PostgreSQL metadata işlemleri
-├── storage.py          # MinIO entegrasyonu
-├── templates/
-│   ├── base.html
-│   ├── index.html      # Liste sayfası
-│   └── upload.html     # Yükleme formu
-└── static/style.css
+- `app/app.py`, `app/models.py`, `app/storage.py`
+- `app/templates/` (ana sayfa, yükleme formu)
+- `Rapor.docx` — Ekran 6, 7, 8
 
-Dockerfile
-docker-compose.yml
-.env.example
-requirements.txt
-Elif_Flask_Rapor.docx
-images/
-├── 6.png               # Ana sayfa
-├── 7.png               # Yükleme formu
-└── 8.png               # Liste görünümü
-```
+### Esmanur — Django (tam entegrasyon)
 
-## Çalıştırma
+Django uygulaması; liste, yükleme, detay sayfası ve indirme:
+
+- `app/config/`, `app/repository/`
+- `Dockerfile`, `docker-compose.yml`, `.env.example`
+
+---
+
+## Çalıştırma (Django — ana uygulama)
 
 ```bash
-cp .env.example .env
 docker compose up --build
 ```
 
-Web uygulaması: http://localhost:5001
+Uygulama: <http://localhost:8000>
 
-## Rapor
+MinIO Console: <http://localhost:9001>
 
-`Rapor.docx` dosyasında Ekran 6, 7 ve 8 ekran görüntüleri ile kısa açıklamalar yer almaktadır.
+MinIO kullanıcı adı: `minioadmin`
+
+MinIO şifre: `minioadmin123`
+
+## Servisler
+
+- `web`: Django uygulaması, dış port `8000`
+- `db`: PostgreSQL veritabanı, Compose içinde host adı `db`
+- `minio`: Object storage servisi, Compose içinde host adı `minio`
+
+## Kalıcı Volume'lar
+
+- `linux4_postgres_data`: PostgreSQL metadata kayıtları
+- `linux4_minio_data`: MinIO bucket ve resim object'leri
+
+## Rapor İçin Faydalı Komutlar
+
+```bash
+docker compose ps
+docker compose exec db psql -U imagerepo -d imagerepo -c "select title, original_filename, content_type, size, object_key, uploaded_at from repository_image;"
+docker volume ls
+docker compose down
+```
+
+Volume kalıcılığını göstermek için:
+
+```bash
+docker compose down
+docker compose up --build
+```
+
+Bu işlemden sonra web arayüzünde yüklenen kayıtların, MinIO Console'da bucket içindeki object'in ve PostgreSQL sorgusunda metadata kaydının durduğunu ekran görüntüsüyle gösterin.

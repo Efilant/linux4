@@ -1,0 +1,15 @@
+{% extends "repository/base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Resim Yükleme Formu</h2>
+    <p>Resim dosyası MinIO bucket içine, metadata bilgileri PostgreSQL veritabanına kaydedilir.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Yükle</button>
+        <a href="{% url 'image_list' %}">Listeye dön</a>
+    </form>
+</div>
+{% endblock %}
