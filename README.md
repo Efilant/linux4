@@ -24,8 +24,8 @@ MinIO şifre: `minioadmin123`
 
 ## Kalıcı Volume'lar
 
-- `odev-4_postgres_data`: PostgreSQL metadata kayıtları
-- `odev-4_minio_data`: MinIO bucket ve resim object'leri
+- `image-repository_postgres_data`: PostgreSQL metadata kayıtları
+- `image-repository_minio_data`: MinIO bucket ve resim object'leri
 
 ## Rapor İçin Faydalı Komutlar
 
