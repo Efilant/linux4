@@ -1,45 +1,30 @@
 {% extends "repository/base.html" %}
 
-{% block content %}
-<div class="card">
-    <p><a href="{% url 'image_list' %}">Listeye dön</a></p>
-    <h2>{{ image.title }}</h2>
-    <p>{{ image.description|default:"Açıklama girilmedi." }}</p>
-    <img class="preview" src="{% url 'image_file' image.pk %}" alt="{{ image.title }}">
-</div>
+{% block title %}{{ image.title }} — Image Repository{% endblock %}
 
-<div class="card">
-    <h3>Metadata Bilgileri</h3>
-    <table class="metadata">
-        <tr>
-            <th>Başlık</th>
-            <td>{{ image.title }}</td>
-        </tr>
-        <tr>
-            <th>Açıklama</th>
-            <td>{{ image.description|default:"-" }}</td>
-        </tr>
-        <tr>
-            <th>Orijinal dosya adı</th>
-            <td>{{ image.original_filename }}</td>
-        </tr>
-        <tr>
-            <th>Dosya türü</th>
-            <td>{{ image.content_type }}</td>
-        </tr>
-        <tr>
-            <th>Dosya boyutu</th>
-            <td>{{ image.size }} byte ({{ image.size_kb }} KB)</td>
-        </tr>
-        <tr>
-            <th>MinIO object key</th>
-            <td>{{ image.object_key }}</td>
-        </tr>
-        <tr>
-            <th>Yüklenme tarihi</th>
-            <td>{{ image.uploaded_at|date:"d.m.Y H:i:s" }}</td>
-        </tr>
-    </table>
-    <p><a class="button" href="{% url 'image_file' image.pk %}?download=1">Resmi indir</a></p>
-</div>
+{% block content %}
+<section>
+    <a class="back-link" href="{% url 'image_list' %}">← Ana sayfaya dön</a>
+    <h2>{{ image.title }}</h2>
+    <p>{{ image.description|default:"Açıklama yok" }}</p>
+
+    <div class="detail-image">
+        <img src="{% url 'image_file' image.pk %}" alt="{{ image.title }}">
+    </div>
+
+    <dl class="metadata">
+        <dt>Orijinal dosya</dt>
+        <dd>{{ image.original_filename }}</dd>
+        <dt>Dosya türü</dt>
+        <dd>{{ image.content_type }}</dd>
+        <dt>Boyut</dt>
+        <dd>{{ image.size }} byte</dd>
+        <dt>Object key</dt>
+        <dd>{{ image.object_key }}</dd>
+        <dt>Yüklenme</dt>
+        <dd>{{ image.uploaded_at|date:"d.m.Y H:i" }}</dd>
+    </dl>
+
+    <a class="btn-primary" href="{% url 'image_file' image.pk %}?download=1">Resmi İndir</a>
+</section>
 {% endblock %}

@@ -2,9 +2,20 @@ from django import forms
 
 
 class ImageUploadForm(forms.Form):
-    title = forms.CharField(label="Başlık", max_length=120)
-    description = forms.CharField(label="Açıklama", required=False, widget=forms.Textarea(attrs={"rows": 3}))
-    image = forms.FileField(label="Resim dosyası")
+    title = forms.CharField(
+        label="Başlık",
+        max_length=120,
+        widget=forms.TextInput(attrs={"placeholder": "Resim başlığı"}),
+    )
+    description = forms.CharField(
+        label="Açıklama",
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 4, "placeholder": "Resim açıklaması"}),
+    )
+    image = forms.FileField(
+        label="Resim Dosyası",
+        widget=forms.ClearableFileInput(attrs={"accept": "image/*"}),
+    )
 
     def clean_image(self):
         image = self.cleaned_data["image"]

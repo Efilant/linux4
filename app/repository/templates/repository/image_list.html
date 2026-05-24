@@ -1,26 +1,25 @@
 {% extends "repository/base.html" %}
 
 {% block content %}
-<div class="card">
+<section>
     <h2>Yüklenen Resimler</h2>
-    <p>Bu sayfa PostgreSQL'de kayıtlı metadata bilgileriyle yüklenen resimleri listeler.</p>
-    <p><a class="button" href="{% url 'image_upload' %}">Yeni resim yükle</a></p>
-</div>
 
-{% for image in images %}
-    <div class="card">
-        <h3><a href="{% url 'image_detail' image.pk %}">{{ image.title }}</a></h3>
-        <p>{{ image.description|default:"Açıklama girilmedi." }}</p>
-        <p>
-            <strong>Dosya:</strong> {{ image.original_filename }} |
-            <strong>Tür:</strong> {{ image.content_type }} |
-            <strong>Boyut:</strong> {{ image.size_kb }} KB
-        </p>
-        <p><strong>MinIO object key:</strong> {{ image.object_key }}</p>
-    </div>
-{% empty %}
-    <div class="card">
-        <p>Henüz resim yüklenmedi. İlk resmi yüklemek için yukarıdaki butonu kullanın.</p>
-    </div>
-{% endfor %}
+    {% if images %}
+        <div class="image-grid">
+            {% for image in images %}
+                <article class="image-card">
+                    <h3>{{ image.title }}</h3>
+                    <p>{{ image.description|default:"Açıklama yok" }}</p>
+                    <p class="meta">
+                        {{ image.original_filename }} · {{ image.content_type }} · {{ image.size }} byte · {{ image.uploaded_at|date:"d.m.Y H:i" }}
+                    </p>
+                    <p class="object-key">{{ image.object_key }}</p>
+                    <a class="download-link" href="{% url 'image_file' image.pk %}?download=1">Resmi İndir</a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">Henüz resim yüklenmedi. <a href="{% url 'image_upload' %}">İlk resmi yükle</a></p>
+    {% endif %}
+</section>
 {% endblock %}

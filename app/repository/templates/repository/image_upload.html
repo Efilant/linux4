@@ -1,15 +1,26 @@
 {% extends "repository/base.html" %}
 
-{% block content %}
-<div class="card">
-    <h2>Resim Yükleme Formu</h2>
-    <p>Resim dosyası MinIO bucket içine, metadata bilgileri PostgreSQL veritabanına kaydedilir.</p>
+{% block title %}Resim Yükle — Image Repository{% endblock %}
 
-    <form method="post" enctype="multipart/form-data">
+{% block content %}
+<section>
+    <h2>Resim Yükle</h2>
+    <form class="upload-form" method="post" enctype="multipart/form-data">
         {% csrf_token %}
-        {{ form.as_p }}
-        <button class="button" type="submit">Yükle</button>
-        <a href="{% url 'image_list' %}">Listeye dön</a>
+
+        <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+        {{ form.title }}
+        {{ form.title.errors }}
+
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+        {{ form.description }}
+        {{ form.description.errors }}
+
+        <label for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+        {{ form.image }}
+        {{ form.image.errors }}
+
+        <button type="submit">Yükle</button>
     </form>
-</div>
+</section>
 {% endblock %}

@@ -3,10 +3,11 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     margin: 0;
     background: #f5f7fb;
     color: #1f2937;
+    min-height: 100vh;
 }
 
 header {
@@ -18,68 +19,68 @@ header {
     align-items: center;
 }
 
-header a {
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+header nav a {
     color: #fff;
-    margin-left: 1rem;
+    margin-left: 1.25rem;
     text-decoration: none;
+    font-weight: 500;
+}
+
+header nav a:hover {
+    text-decoration: underline;
 }
 
 main {
     max-width: 960px;
     margin: 2rem auto;
-    padding: 0 1rem;
+    padding: 0 1rem 2.5rem;
 }
 
-section {
+section,
+.card {
     background: #fff;
     border-radius: 8px;
     padding: 1.5rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.flash-messages {
+section h2,
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+    font-size: 1.35rem;
+}
+
+.flash-messages,
+.messages {
     list-style: none;
     padding: 0;
+    margin: 0 0 1rem;
 }
 
-.flash-messages li {
+.flash-messages li,
+.message {
     padding: 0.75rem 1rem;
     border-radius: 6px;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
 }
 
-.flash-messages .success {
+.flash-messages .success,
+.message.success {
     background: #dcfce7;
     color: #166534;
 }
 
-.flash-messages .error {
+.flash-messages .error,
+.message.error {
     background: #fee2e2;
     color: #991b1b;
-}
-
-.upload-form label {
-    display: block;
-    margin-top: 1rem;
-    font-weight: bold;
-}
-
-.upload-form input,
-.upload-form textarea,
-.upload-form button {
-    width: 100%;
-    margin-top: 0.5rem;
-    padding: 0.75rem;
-    font-size: 1rem;
-}
-
-.upload-form button {
-    margin-top: 1.5rem;
-    background: #2563eb;
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
 }
 
 .image-grid {
@@ -90,12 +91,98 @@ section {
 .image-card {
     border: 1px solid #e5e7eb;
     border-radius: 8px;
-    padding: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+.image-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+.image-card p {
+    margin: 0.35rem 0;
 }
 
 .image-card .meta {
     color: #6b7280;
     font-size: 0.9rem;
+}
+
+.image-card .object-key {
+    color: #6b7280;
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+.image-card .download-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: #2563eb;
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+.image-card .download-link:hover {
+    color: #1d4ed8;
+}
+
+.upload-form label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.upload-form label:first-of-type {
+    margin-top: 0;
+}
+
+.upload-form input[type="text"],
+.upload-form textarea,
+.upload-form input[type="file"] {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.upload-form input[type="text"]:focus,
+.upload-form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.upload-form textarea {
+    resize: vertical;
+}
+
+.upload-form .errorlist {
+    color: #b91c1c;
+    margin: 0.35rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+}
+
+.upload-form button[type="submit"] {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: 600;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.upload-form button[type="submit"]:hover {
+    background: #1d4ed8;
 }
 
 .detail-image img {
@@ -113,15 +200,44 @@ section {
 }
 
 .metadata dt {
-    font-weight: bold;
+    font-weight: 700;
 }
 
-.download-link a {
+.metadata dd {
+    margin: 0;
+}
+
+.back-link {
     display: inline-block;
-    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 1.25rem;
     background: #2563eb;
     color: #fff;
-    padding: 0.75rem 1rem;
+    padding: 0.75rem 1.25rem;
     border-radius: 6px;
     text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+.empty-state {
+    color: #6b7280;
+}
+
+.empty-state a {
+    color: #2563eb;
 }
