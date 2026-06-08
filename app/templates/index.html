@@ -8,11 +8,11 @@
         <div class="image-grid">
             {% for image in images %}
                 <article class="image-card">
-                    <h3>{{ image.title }}</h3>
+                    <h3><a href="{{ url_for('detail', image_id=image.id) }}">{{ image.title }}</a></h3>
                     <p>{{ image.description or "Açıklama yok" }}</p>
                     <p class="meta">{{ image.filename }} · {{ image.file_type }} · {{ image.file_size }} byte · {{ image.uploaded_at.strftime('%d.%m.%Y %H:%M') }}</p>
-                    <p class="meta"><code>{{ image.object_key }}</code></p>
-                    <a href="{{ image.download_url }}">Resmi İndir</a>
+                    <p class="meta object-key"><code>{{ image.object_key }}</code></p>
+                    <a class="download-link" href="{{ url_for('image_file', image_id=image.id, download=1) }}">Resmi İndir</a>
                 </article>
             {% endfor %}
         </div>

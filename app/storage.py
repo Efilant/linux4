@@ -50,3 +50,9 @@ def generate_presigned_url(object_key, expires_in=3600):
         Params={"Bucket": bucket, "Key": object_key},
         ExpiresIn=expires_in,
     )
+
+
+def get_file_object(object_key):
+    client = get_s3_client()
+    bucket = os.environ["MINIO_BUCKET"]
+    return client.get_object(Bucket=bucket, Key=object_key)

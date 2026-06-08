@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section>
+    <a class="back-link" href="{{ url_for('index') }}">← Ana sayfaya dön</a>
+    <h2>{{ image.title }}</h2>
+    <p>{{ image.description or "Açıklama yok" }}</p>
+
+    <div class="detail-image">
+        <img src="{{ url_for('image_file', image_id=image.id) }}" alt="{{ image.title }}">
+    </div>
+
+    <dl class="metadata">
+        <dt>Orijinal dosya</dt>
+        <dd>{{ image.filename }}</dd>
+        <dt>Dosya türü</dt>
+        <dd>{{ image.file_type }}</dd>
+        <dt>Boyut</dt>
+        <dd>{{ image.file_size }} byte</dd>
+        <dt>Object key</dt>
+        <dd>{{ image.object_key }}</dd>
+        <dt>Yüklenme</dt>
+        <dd>{{ image.uploaded_at.strftime('%d.%m.%Y %H:%M') }}</dd>
+    </dl>
+
+    <a class="btn-primary" href="{{ url_for('image_file', image_id=image.id, download=1) }}">Resmi İndir</a>
+</section>
+{% endblock %}

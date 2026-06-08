@@ -1,11 +1,11 @@
 import os
 import time
 
-from flask import Flask, flash, redirect, render_template, request, url_for
+from flask import Flask, Response, flash, redirect, render_template, request, url_for
 from werkzeug.utils import secure_filename
 
-from models import get_all_images, init_db, insert_image
-from storage import ensure_bucket, generate_presigned_url, upload_file
+from models import get_all_images, get_image_by_id, init_db, insert_image
+from storage import ensure_bucket, get_file_object, upload_file
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret-key")
@@ -32,9 +32,33 @@ def wait_for_services(max_retries=30, delay=2):
 @app.route("/")
 def index():
     images = get_all_images()
-    for image in images:
-        image["download_url"] = generate_presigned_url(image["object_key"])
     return render_template("index.html", images=images)
+
+
+@app.route("/images/<int:image_id>")
+def detail(image_id):
+    image = get_image_by_id(image_id)
+    if not image:
+        flash("Resim bulunamadı.", "error")
+        return redirect(url_for("index"))
+    return render_template("detail.html", image=image)
+
+
+@app.route("/images/<int:image_id>/file")
+def image_file(image_id):
+    image = get_image_by_id(image_id)
+    if not image:
+        return "Resim bulunamadı.", 404
+
+    minio_object = get_file_object(image["object_key"])
+    disposition = "attachment" if request.args.get("download") == "1" else "inline"
+    return Response(
+        minio_object["Body"].read(),
+        mimetype=image["file_type"],
+        headers={
+            "Content-Disposition": f'{disposition}; filename="{image["filename"]}"',
+        },
+    )
 
 
 @app.route("/upload", methods=["GET", "POST"])
@@ -62,7 +86,7 @@ def upload():
         file.stream.seek(0)
 
         object_key = upload_file(file)
-        insert_image(
+        image = insert_image(
             title=title,
             description=description,
             filename=filename,
@@ -72,7 +96,7 @@ def upload():
         )
 
         flash("Resim başarıyla yüklendi.", "success")
-        return redirect(url_for("index"))
+        return redirect(url_for("detail", image_id=image["id"]))
 
     return render_template("upload.html")
 

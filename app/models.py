@@ -70,3 +70,17 @@ def get_all_images():
                 """
             )
             return cur.fetchall()
+
+
+def get_image_by_id(image_id):
+    with get_connection() as conn:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute(
+                """
+                SELECT id, title, description, filename, file_type, file_size, object_key, uploaded_at
+                FROM images
+                WHERE id = %s
+                """,
+                (image_id,),
+            )
+            return cur.fetchone()
